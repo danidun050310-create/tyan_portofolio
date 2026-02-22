@@ -1,0 +1,264 @@
+/* VARIABEL WARNA & UKURAN */
+:root {
+    --primary-blue: #1e3c72;
+    --purple: #9b59b6;
+    --accent-red: #e74c3c;
+    --text-main: #333;
+    --card-white: #ffffff;
+    --radius-lg: 12px;
+    --transition: 0.3s ease;
+}
+
+/* RESET DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f0f2f5;
+    color: var(--text-main);
+    /* Mencegah scroll horizontal pada HP */
+    overflow-x: hidden; 
+}
+
+/* HEADER & NAV */
+header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 50%, var(--accent-red) 100%);
+    color: white;
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 1.8rem; /* Ukuran lebih kecil untuk mobile */
+    margin-bottom: 10px;
+}
+
+nav {
+    background: var(--primary-blue);
+    padding: 12px 5px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav a {
+    color: white;
+    margin: 0 8px; /* Jarak lebih rapat di mobile */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    color: #ff7675;
+}
+
+/* SECTION UMUM */
+section {
+    padding: 30px 15px; /* Padding lebih kecil agar aman di HP */
+    max-width: 900px;
+    margin: 15px auto;
+    background: var(--card-white);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    /* Memastikan konten tidak keluar dari box */
+    width: 95%; 
+}
+
+section h2 {
+    color: var(--primary-blue);
+    border-bottom: 3px solid var(--purple);
+    display: inline-block;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    font-size: 1.5rem;
+}
+
+/* PROYEK (GRID RESPONSIVE) */
+.project {
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    background: #fff;
+    transition: var(--transition);
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(155, 89, 182, 0.2);
+    border-color: var(--purple);
+}
+
+/* PERBAIKAN GAMBAR AGAR TIDAK LEBAR */
+.project img {
+    border-radius: 8px;
+    margin-top: 15px;
+    width: 100%; /* Gambar akan mengikuti lebar box */
+    max-width: 400px; /* Tapi tidak akan terlalu besar di desktop */
+    height: auto;
+}
+
+.project h3 {
+    color: var(--accent-red);
+    margin-bottom: 10px;
+}
+
+/* KONTAK (SESUAI PERMINTAAN ANDA) */
+#contact {
+    background-color: var(--card-white);
+    padding: 25px;
+    border-radius: var(--radius-lg);
+}
+
+.contact-item {
+    margin-bottom: 15px;
+    list-style: none;
+}
+
+.contact-item a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    transition: var(--transition);
+    word-break: break-all; /* Mencegah link panjang merusak layar HP */
+}
+
+.contact-item i {
+    font-size: 24px;
+    width: 40px;
+    color: var(--purple); /* Menggunakan warna ungu tema */
+    transition: var(--transition);
+}
+
+.contact-item a:hover {
+    color: #38ef7d;
+}
+
+.contact-item a:hover i {
+    transform: scale(1.2);
+    color: #38ef7d;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--primary-blue);
+    color: white;
+    margin-top: 30px;
+}
+
+/* RESPONSIVE UNTUK LAYAR BESAR (TABLET/PC) */
+@media (min-width: 768px) {
+    header h1 { font-size: 2.5rem; }
+    nav a { margin: 0 15px; font-size: 1rem; }
+    section { width: 90%; padding: 40px; }
+}
+/* DI BAGIAN PALING ATAS (Ganti :root Anda) */
+:root {
+    --bg-body: #f0f2f5;
+    --bg-section: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #333333;
+    --text-secondary: #555555;
+    --border-color: #eeeeee;
+    --primary-blue: #1e3c72;
+    --purple: #9b59b6;
+    --accent-red: #e74c3c;
+    --shadow: 0 4px 15px rgba(0,0,0,0.05);
+    --transition: 0.3s ease;
+}
+
+/* SETINGAN WARNA DARK MODE (Letakkan di paling bawah) */
+body.dark-mode {
+    --bg-body: #121212;
+    --bg-section: #1e1e1e;
+    --bg-card: #252525;
+    --text-main: #f0f0f0;
+    --text-secondary: #cccccc;
+    --border-color: #333333;
+    --shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* TERAPKAN VARIABEL PADA ELEMENT */
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    transition: background-color var(--transition), color var(--transition);
+}
+
+section {
+    background-color: var(--bg-section);
+    color: var(--text-main);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.project {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+/* Tombol Floating tetap seperti kemarin */
+#dark-mode-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--primary-blue), var(--purple));
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 9999;
+    transition: transform 0.3s;
+}
+
+/* Pastikan variabel warna gelap sudah benar */
+body.dark-mode {
+    --bg-body: #121212;
+    --bg-section: #1e1e1e; /* Warna abu gelap untuk kotak kontak */
+    --text-main: #f0f0f0;
+    --text-secondary: #bbbbbb;
+    --border-color: #333333;
+}
+
+/* Revisi khusus untuk bagian Kontak */
+body.dark-mode #contact {
+    background-color: var(--bg-section) !important;
+    color: var(--text-main);
+}
+
+body.dark-mode .contact-item a {
+    color: var(--text-main);
+}
+
+/* Warna teks email/username agar tidak menghilang */
+body.dark-mode .contact-item a span, 
+body.dark-mode .contact-item p {
+    color: var(--text-secondary);
+}
+
+/* Tetap jaga warna ikon agar terlihat kontras */
+body.dark-mode .contact-item i {
+    color: var(--purple); /* Atau warna aksen pilihanmu */
+}
